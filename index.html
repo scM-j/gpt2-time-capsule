@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-2 Time Capsule</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<div id="windowBar" hidden>GPT-2 Time Capsule</div>
+<aside>
+ <div class="brand"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 2h18v3h-2v4h-2v2h-2v2h2v2h2v4h2v3H3v-3h2v-4h2v-2h2v-2H7V9H5V5H3zm5 3v3h2v2h4V8h2V5zm3 9v2H9v3h6v-3h-2v-2z"/></svg>Time Capsule<button data-act="sidebar" data-icon="panel" title="Collapse sidebar"></button></div>
+ <nav><button data-act="new"><i data-icon="edit"></i>New chat<kbd>Alt N</kbd></button>
+ <button data-act="lab"><i data-icon="terminal"></i>Playground</button></nav>
+ <div id="history"></div>
+ <button id="library"><i data-icon="layers"></i>Model Library</button>
+ <button data-act="settings"><i data-icon="settings"></i>Settings</button>
+</aside>
+<main>
+ <header><button data-act="sidebar" data-icon="panel" title="Open sidebar"></button><span id="title"></span><small>PyTorch · FP32</small><button id="inspect" aria-expanded="false" title="Token Inspector"><i data-icon="panel"></i>Inspector</button></header>
+ <section id="chat">
+ <div id="thread"><div id="messages"></div></div>
+ <div id="dock">
+ <div id="hero"><svg id="word" viewBox="0 0 450 98" aria-label="GPT-2" role="img"></svg><div>TIME CAPSULE</div></div>
+ <div class="box">
+ <textarea id="prompt" rows="1" placeholder="Message GPT-2..." aria-label="Message GPT-2"></textarea>
+ <div class="tools"><span id="chatState" class="local offline"><b></b><span>Loading…</span></span><button data-act="format" id="format">Dialogue</button><span class="space"></span><button class="model" data-act="model">Models</button><button data-act="sampling" class="temp"></button><button id="send" data-act="send"></button></div>
+ </div>
+ <div class="hints"><button id="surprise" data-act="surprise" title="Start a new Playful chat with a random story prompt">✦ Surprise me</button><span><kbd>/</kbd> commands</span><span><kbd>Enter</kbd> send</span></div>
+ </div></section>
+ <section id="lab" hidden>
+ <div class="work"><h1>Playground</h1>
+ <div class="modes"><div role="group" aria-label="Generation mode"><button data-mode="Auto">Auto</button><button data-mode="Fixed">Fixed</button><button data-mode="Continuous">Continuous</button></div>
+ <label id="length" hidden><input type="number" id="limit" min="1" max="4096" required> tokens</label>
+ <span class="space"></span><select id="preset" aria-label="Sampling preset"><option value="Default">My default</option><option>Original</option><option>Balanced</option><option>Creative</option><option>Storytelling</option><option>Anti-loop</option><option>Custom</option></select><button id="tune" aria-expanded="false"><i data-icon="sliders"></i>Sampling</button></div>
+ <p id="explain"></p>
+ <div id="params" hidden>
+ <label>Temperature<input id="temp" type="number" min=".1" max="1.5" step=".01" required></label>
+ <label>Top-K<input id="k" type="number" min="0" max="50257" required></label>
+ <label>Top-P<input id="p" type="number" min=".01" max="1" step=".01" required></label>
+ <label>Seed<input id="seed" type="number" min="0" max="4294967295" placeholder="Random"></label>
+ <label>Repeat penalty<input id="penalty" type="number" min="1" max="2" step=".01" required></label>
+ <label>No repeat N-gram<input id="ngram" type="number" min="0" max="8" required></label>
+ <button id="setDefault" title="Use these six sampling settings for new chats and the default preset">Set as default</button><button id="guide">Parameter guide ↗</button></div>
+ <div class="box editor"><div class="tools"><span class="local" id="runtime"><b></b><span>Connecting</span></span><span class="space"></span><button class="model" data-act="model">Models</button><button data-act="temp" class="temp"></button></div>
+ <textarea id="passage" aria-label="Text completion" placeholder="Start writing a passage..."></textarea>
+ <div class="tools"><button data-act="reset">Clear</button><button data-act="undo">Undo</button><button id="copy">Copy</button><span class="space"></span><button id="again">Regenerate</button><button data-act="run"></button></div></div>
+ <div id="metrics"><span id="count"></span><span id="speed"></span></div>
+ <div id="result" role="status"></div>
+ <div class="hints"><span id="usedSeed"></span><span><kbd>Ctrl Enter</kbd> generate &nbsp; <kbd>Esc</kbd> stop</span></div></div>
+ </section>
+</main>
+<div id="inspector" hidden>
+ <h2>Token Inspector<button id="hideInspector" data-icon="x" title="Close inspector"></button></h2>
+ <div id="readout"></div>
+ <canvas width="550" height="90" aria-label="Generation speed history"></canvas>
+ <h3>Output tokens</h3><div id="pieces"></div>
+ <div id="pick"></div><div id="bars"></div>
+ <details><summary>Model input</summary><pre id="source"></pre></details>
+ <button id="learn">How sampling works ↗</button>
+</div>
+<div id="popup" hidden></div><dialog id="dialog"></dialog><div id="notice" role="status"></div>
+<dialog id="catalog"><h2>Model Library<button id="closeLibrary" title="Close" data-icon="x"></button></h2>
+<p id="libraryStatus" role="status"></p><div id="cards"></div>
+<form id="linkForm" hidden><label for="localPath">Link a local folder</label><input id="localPath" type="text" placeholder="E:\Models\gpt2-xl" required>
+<p>Requires model.safetensors, config.json, vocab.json and merges.txt. Files stay in place.</p>
+<div class="actions"><button type="button" id="cancelLink">Cancel</button><button>Verify &amp; link</button></div></form>
+<p>FP32 · 1,024 token context · One model in memory at a time. Downloads use ModelScope.</p></dialog>
+<script src="app.js"></script><script src="chat.js"></script><script src="library.js"></script><script src="playground.js"></script>
+</body></html>

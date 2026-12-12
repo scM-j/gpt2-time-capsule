@@ -1,0 +1,114 @@
+{
+  "gpt2": {
+    "title": "Small",
+    "release": "February 2019",
+    "layers": 12,
+    "width": 768,
+    "heads": 12,
+    "params": 124439808,
+    "repo": "openai-community/gpt2",
+    "revision": "9ab344760a7f8baa164ea1d3cbfc3849997b070f",
+    "files": {
+      "config.json": {
+        "size": 879,
+        "sha256": "c6d8a78631f7a03a14493eb78d584ba92c8e68c8774b810426b34df1f8a15b10"
+      },
+      "merges.txt": {
+        "size": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "vocab.json": {
+        "size": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "model.safetensors": {
+        "size": 548105171,
+        "sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      }
+    }
+  },
+  "gpt2-medium": {
+    "title": "Medium",
+    "release": "May 2019",
+    "layers": 24,
+    "width": 1024,
+    "heads": 16,
+    "params": 354823168,
+    "repo": "openai-community/gpt2-medium",
+    "revision": "4e2ce5816db0e99ce19b8b683afd38e73c6010a1",
+    "files": {
+      "config.json": {
+        "size": 939,
+        "sha256": "9355b7c1cad4e14d34789b1250a7a0736ef4e4f8f1b62665ff5d40fd808ad6d6"
+      },
+      "merges.txt": {
+        "size": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "vocab.json": {
+        "size": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "model.safetensors": {
+        "size": 1519984962,
+        "sha256": "fc5a354a19255ad494f3d71549390baca1ccf61d1d822b9408971705c687c9cd"
+      }
+    }
+  },
+  "gpt2-large": {
+    "title": "Large",
+    "release": "August 2019",
+    "layers": 36,
+    "width": 1280,
+    "heads": 20,
+    "params": 774030080,
+    "repo": "openai-community/gpt2-large",
+    "revision": "4e5c58b5adb98702d4244c8be91c6a2b56e63f03",
+    "files": {
+      "config.json": {
+        "size": 886,
+        "sha256": "69aab9dc7c31e4e3a6c0aaacfc0ecefc29892a2ae7311c9cdb7b3b5fffdbf1b6"
+      },
+      "merges.txt": {
+        "size": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "vocab.json": {
+        "size": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "model.safetensors": {
+        "size": 3247159078,
+        "sha256": "5f47f3e12f91cd33b662ce7e433b6150ad5512b5884a2cee961b50e9c3bbebce"
+      }
+    }
+  },
+  "gpt2-xl": {
+    "title": "XL",
+    "release": "November 2019",
+    "layers": 48,
+    "width": 1600,
+    "heads": 25,
+    "params": 1557611200,
+    "repo": "openai-community/gpt2-xl",
+    "revision": "e91cb31f13d9e378b156980e9d40b9c4fb79b961",
+    "files": {
+      "config.json": {
+        "size": 689,
+        "sha256": "be48115d52314bc27327e160bf10197760db02ea689d10adb24db4102edf7a8a"
+      },
+      "merges.txt": {
+        "size": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "vocab.json": {
+        "size": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "model.safetensors": {
+        "size": 6431829964,
+        "sha256": "0f8b28eb05a8075f48b61b6f35332978c74fc7763fa9fb4051a1c30511736a6a"
+      }
+    }
+  }
+}

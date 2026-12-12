@@ -1,0 +1,28 @@
+# Runtime and model files are always local
+models/
+library.json
+library.tmp
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.part
+*.log
+*.download/
+*.bad-*
+*.sqlite*
+__pycache__/
+*.pyc
+.venv/
+venv/
+cache/
+tmp/
+node_modules/
+.env
+First Light/
+Replays/
+backups/
+benchmark-results.json
