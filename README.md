@@ -24,6 +24,8 @@ GPT-2 Time Capsule is a Windows desktop app for running the original GPT-2 model
 
 ## Try the Windows preview
 
+For the v0.4.1 online installer, see [Windows installation and network requirements](WINDOWS-ONLINE.md).
+
 1. Open [the v0.4.0 release](../../releases/tag/v0.4.0) to get the source preview.
 2. Follow the [Windows build guide](DESKTOP.md) to prepare the Python environment, package the app, and launch it.
 3. Open **Model Library** and download or import a GPT-2 checkpoint. Once installed, the model can run offline. See the [model setup guide](MODEL-LIBRARY.md).

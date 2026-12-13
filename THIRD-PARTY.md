@@ -14,3 +14,7 @@ The Windows candidate contains Electron 45.7.0, Chromium, CPython 3.12.10 and Py
 The tested candidate ships Electron’s dynamically linked `ffmpeg.dll`. The upstream release configuration enables proprietary codecs and the bundled notices describe FFmpeg under LGPL terms. These observations do not establish the exact codec entitlement or fulfillment of the corresponding-source obligations for this installer. Keep the candidate local pending review of the matching source and build configuration, notices and applicable codec terms. GitHub can publish the MIT-licensed project source and documentation separately.
 
 See the [LGPL 2.1 text](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html).
+
+## v0.4.1 online installer
+
+The online installer stages only explicit project files and the unmodified Inno Setup engine. Electron, CPython, the Microsoft Visual C++ redistributable and Python wheels are downloaded directly by the user's machine. The selected Electron FFmpeg variant uses Chromium branding and disables proprietary codecs. The installer does not redistribute the NumPy/OpenBLAS/GCC wheel contents or Microsoft DLLs. See [first-launch downloads](WINDOWS-ONLINE.md), [Inno Setup licensing](https://jrsoftware.org/files/is6-license.txt), and [Electron's alternate FFmpeg build settings](https://github.com/electron/electron/blob/v45.7.0/build/args/ffmpeg.gn).

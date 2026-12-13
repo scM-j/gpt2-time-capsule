@@ -132,7 +132,7 @@ function modal(kind,c){
   for(const [k,t] of [['enter','Send with Enter'],['motion','Interface animations'],['showHints','Keyboard hints']]){
    const l=document.createElement('label');l.textContent=t;const i=document.createElement('input');i.type='checkbox';i.checked=data[k];i.onchange=()=>{data[k]=i.checked;save();render()};l.append(i);dialog.append(l)
   }
-  dialog.insertAdjacentHTML('beforeend','<p>GPT-2 Time Capsule · 0.4.0</p><p>Chats, drafts and presets are saved locally. Use a JSON backup to move them between the browser and desktop.</p>');
+  dialog.insertAdjacentHTML('beforeend','<p>GPT-2 Time Capsule · 0.4.1</p><p>Chats, drafts and presets are saved locally. Use a JSON backup to move them between the browser and desktop.</p>');
   transferButtons();
  }else{
   const el=document.createElement(kind==='rename'?'input':'p');if(kind==='rename'){el.type='text';el.maxLength=90;el.value=c.title}else el.textContent='Remove “'+c.title+'” from this browser?';
