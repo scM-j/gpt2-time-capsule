@@ -34,7 +34,7 @@ function start(){
  win=new BrowserWindow({width:1350,height:880,minWidth:860,minHeight:580,backgroundColor:'#101012',
   title,icon:path.join(__dirname,'capsule.ico'),show:false,autoHideMenuBar:true,
   titleBarStyle:'hidden',titleBarOverlay:{color:'#101012',symbolColor:'#ceced6',height:34},
-  webPreferences:{sandbox:true,nodeIntegration:false,contextIsolation:true,devTools:!app.isPackaged,spellcheck:false}});
+  webPreferences:{sandbox:true,nodeIntegration:false,contextIsolation:true,devTools:false,spellcheck:false}});
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
  win.webContents.on('will-navigate',(event,url)=>{if(new URL(url).origin!==origin)event.preventDefault()});
  win.webContents.on('before-input-event',(event,key)=>{
@@ -44,7 +44,7 @@ function start(){
  });
  win.once('ready-to-show',()=>win.show());
  win.on('closed',()=>app.quit());
- const runtime=path.join(process.resourcesPath,'runtime','python.exe');
+ const runtime=process.env.CAPSULE_PYTHON || path.join(process.resourcesPath,'runtime','python.exe');
  backend=spawn(runtime,['-B','-u','-X','faulthandler',path.join(__dirname,'server.py'),'--desktop','--no-browser'],
    {cwd:__dirname,windowsHide:true,stdio:['pipe','pipe','pipe'],env:{...process.env,
     CAPSULE_HOME:home,CAPSULE_SESSION:secret,PYTHONUTF8:'1',PYTHONIOENCODING:'utf-8',
